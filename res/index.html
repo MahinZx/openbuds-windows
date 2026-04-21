@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenBuds Windows</title>
+
+    <link rel="icon" href="./icons/16x16.png" />
+    <link rel="manifest" href="./manifest.json" crossorigin="use-credentials" />
+    <link href="./global.css" rel="stylesheet" />
+
+    <script src="./js/nothing_connected.js"></script>
+    <script src="./js/control.js"></script>
+
+    <style>
+        :root {
+            --bg: #0e0e0e;
+            --surface: #161616;
+            --surface-hover: #1c1c1c;
+            --border: #1f1f1f;
+            --border-strong: #2a2a2a;
+            --text: #f2f2f2;
+            --text-dim: #8a8a8a;
+            --text-mute: #5a5a5a;
+            --accent: #d6322f;
+            --accent-hover: #e23b38;
+        }
+
+        * { box-sizing: border-box; }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+            font-weight: 400;
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+            user-select: none;
+            overflow-x: hidden;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 56px 32px 20px;
+            background:
+                radial-gradient(1100px 520px at 50% -10%, rgba(214, 50, 47, 0.08), transparent 60%),
+                radial-gradient(800px 400px at 50% 110%, rgba(255, 255, 255, 0.025), transparent 70%),
+                var(--bg);
+            position: static;
+            width: 100%;
+            height: auto;
+            transform: none;
+        }
+
+        body[style] {
+            width: 100% !important;
+            height: auto !important;
+            min-height: 100vh !important;
+            position: static !important;
+            background:
+                radial-gradient(1100px 520px at 50% -10%, rgba(214, 50, 47, 0.08), transparent 60%),
+                radial-gradient(800px 400px at 50% 110%, rgba(255, 255, 255, 0.025), transparent 70%),
+                #0e0e0e !important;
+            left: auto !important;
+            transform: none !important;
+            -ms-transform: none !important;
+        }
+
+        .stage {
+            width: 100%;
+            max-width: 720px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+        }
+
+        #logo_container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-top: 24px;
+            margin-bottom: 36px;
+            text-align: center;
+        }
+
+        #logo_container img {
+            width: 96px;
+            height: 96px;
+            margin: 0 auto 18px !important;
+            filter: drop-shadow(0 8px 28px rgba(0, 0, 0, 0.55));
+            opacity: 0.96;
+        }
+
+        #name_container {
+            font-size: 22px;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            color: var(--text);
+            margin: 0;
+        }
+
+        .tagline {
+            margin-top: 8px;
+            font-size: 12.5px;
+            font-weight: 400;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--text-mute);
+        }
+
+        #scan_button {
+            margin: 8px 0 44px;
+            display: flex;
+            justify-content: center;
+            width: 100%;
+        }
+
+        #scan_button-c {
+            position: relative;
+            min-width: 240px;
+            padding: 16px 44px;
+            background: var(--accent);
+            color: #fff;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            text-align: center;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: background 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+            box-shadow:
+                0 0 0 1px rgba(255, 255, 255, 0.04) inset,
+                0 10px 30px -12px rgba(214, 50, 47, 0.55);
+        }
+
+        #scan_button:hover #scan_button-c {
+            background: var(--accent-hover);
+            transform: translateY(-1px);
+            box-shadow:
+                0 0 0 1px rgba(255, 255, 255, 0.06) inset,
+                0 14px 36px -12px rgba(226, 59, 56, 0.6);
+        }
+
+        #scan_button:active #scan_button-c {
+            transform: translateY(0);
+        }
+
+        .faq-container {
+            width: 100%;
+            max-width: 720px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .info-card {
+            background: var(--surface);
+            padding: 18px 20px;
+            transition: background 140ms ease;
+        }
+
+        .info-card:hover {
+            background: var(--surface-hover);
+        }
+
+        .info-card h3 {
+            margin: 0 0 8px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+        }
+
+        .info-card p {
+            margin: 0;
+            font-size: 12.5px;
+            line-height: 1.55;
+            color: #cfcfcf;
+            font-weight: 400;
+        }
+
+        .info-card a {
+            color: #e8e8e8;
+            text-decoration: none;
+            border-bottom: 1px solid var(--border-strong);
+            transition: color 140ms ease, border-color 140ms ease;
+        }
+
+        .info-card a:hover {
+            color: var(--accent);
+            border-color: var(--accent);
+        }
+
+        #footer-note {
+            margin-top: 28px;
+            padding-top: 16px;
+            font-size: 10.5px;
+            letter-spacing: 0.08em;
+            color: var(--text-mute);
+            text-align: center;
+            width: 100%;
+            max-width: 720px;
+            border-top: 1px solid var(--border);
+        }
+
+        @media (max-width: 640px) {
+            body { padding: 36px 20px 16px; }
+            .faq-container { grid-template-columns: 1fr; }
+            #logo_container img { width: 80px; height: 80px; }
+            #name_container { font-size: 20px; }
+        }
+    </style>
+</head>
+
+<body style="width: 80%; height: 710px; position: absolute; background: #21201f; left: 50%; -ms-transform: translate(-50%, 0); transform: translate(-50%, 0); color: white;">
+    <div class="stage">
+        <div id="logo_container">
+            <img src="./icons/512x512.png" alt="OpenBuds Windows Logo" />
+            <div id="name_container">OpenBuds Windows</div>
+            <div class="tagline">Desktop Companion</div>
+        </div>
+
+        <div id="scan_button" onclick="scanNewDevicesSerial()">
+            <div id="scan_button-c">Connect</div>
+        </div>
+
+        <div class="faq-container">
+            <div class="info-card">
+                <h3>About</h3>
+                <p>An unofficial desktop companion for supported Nothing and CMF earbuds.</p>
+            </div>
+
+            <div class="info-card">
+                <h3>Supported</h3>
+                <p>Nothing ear (1), ear (stick), ear (2), Ear, Ear (a), Ear (open), CMF Buds, CMF Buds Pro, and CMF Buds Pro 2.</p>
+            </div>
+
+            <div class="info-card">
+                <h3>Feedback</h3>
+                <p>Report issues or request features on <a href="https://github.com/YOUR-USERNAME/openbuds-windows" target="_blank" rel="noopener">GitHub</a>.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="footer-note">
+        Unofficial community project · Not affiliated with or endorsed by Nothing Technology
+    </div>
+
+    <script>
+        async function forgetAllDevices() {
+            const ports = await navigator.serial.getPorts();
+            for (const port of ports) {
+                try {
+                    if (port.opened) {
+                        await port.close();
+                    }
+                    await port.forget();
+                } catch (error) {
+                    console.log("Could not forget port:", error);
+                }
+            }
+        }
+
+        window.onload = function () {
+            if (navigator.serial) {
+                forgetAllDevices();
+            } else {
+                alert("This app does not have access to the Web Serial API on this system.");
+                const btn = document.getElementById("scan_button-c");
+                btn.innerText = "Unsupported System";
+                btn.style.background = "#2a2a2a";
+                btn.style.boxShadow = "none";
+                btn.style.cursor = "not-allowed";
+                document.getElementById("scan_button").onclick = null;
+            }
+        };
+    </script>
+</body>
+</html>

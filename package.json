@@ -1,0 +1,52 @@
+{
+  "name": "openbuds-windows",
+  "version": "1.0.0",
+  "description": "Unofficial desktop app for supported earbuds on Windows",
+  "main": "main.js",
+  "author": "Abdullah",
+  "license": "AGPL-3.0",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder --win nsis portable"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.abdullah.openbudswindows",
+    "productName": "OpenBuds Windows",
+    "asar": true,
+    "directories": {
+      "output": "dist",
+      "buildResources": "res/icons"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "res/**/*",
+      "!**/*.map",
+      "!**/.DS_Store"
+    ],
+    "win": {
+      "target": [
+        { "target": "nsis", "arch": ["x64"] },
+        { "target": "portable", "arch": ["x64"] }
+      ],
+      "icon": "res/icons/256x256.png",
+       "artifactName": "${productName}-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "OpenBuds Windows"
+    },
+    "portable": {
+      "artifactName": "OpenBudsWindows-Portable-${version}.exe"
+    }
+  }
+}
